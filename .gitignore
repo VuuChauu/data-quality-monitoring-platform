@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Airflow
+logs/
+airflow.db
+
+# Generated data
+data/*.csv
+reports/*.json
+
+# Local database
+database/*.db
+
+# Environment
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

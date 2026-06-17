@@ -1,0 +1,219 @@
+# Data Quality Monitoring Platform
+
+An end-to-end Data Engineering project that automates data ingestion, validation, storage, and monitoring using Python, Apache Airflow, MySQL, Docker, and AWS S3.
+
+## Project Overview
+
+This project builds an automated data quality monitoring system that:
+
+* Collects real-time repository data from GitHub API
+* Stores raw datasets in AWS S3
+* Performs data quality validation checks
+* Loads validated data into MySQL
+* Executes SQL-based validations
+* Generates monitoring reports
+* Orchestrates workflows with Apache Airflow
+
+---
+
+## Architecture
+
+```text
+GitHub API
+    ↓
+Data Ingestion (Python)
+    ↓
+AWS S3 (raw/)
+    ↓
+Data Quality Validation
+        ├── Missing Values
+        ├── Duplicate Records
+        ├── Schema Validation
+        └── Business Rules
+    ↓
+AWS S3 (reports/)
+    ↓
+MySQL
+    ↓
+SQL Validation
+    ↓
+Apache Airflow
+```
+
+---
+
+## Tech Stack
+
+* Python
+* Pandas
+* SQL
+* MySQL
+* Apache Airflow
+* Docker
+* AWS S3
+* Git & GitHub
+
+---
+
+## Data Quality Checks
+
+The platform automatically validates datasets using the following rules:
+
+### Missing Values Check
+
+Detects missing values in important columns.
+
+### Duplicate Records Check
+
+Identifies duplicate rows in the dataset.
+
+### Schema Validation
+
+Ensures all expected columns exist.
+
+Expected schema:
+
+* id
+* name
+* full_name
+* language
+* stars
+* forks
+* created_at
+
+### Business Rules
+
+* `stars >= 0`
+* `forks >= 0`
+* Missing language ratio must be less than or equal to 10%
+
+---
+
+## Project Structure
+
+```text
+data-quality-platform/
+│
+├── dags/
+│   └── data_quality_pipeline.py
+│
+├── scripts/
+│   ├── ingest_data.py
+│   ├── validate_data.py
+│   ├── load_to_db.py
+│   ├── sql_validation.py
+│   ├── upload_to_s3.py
+│   └── upload_report_to_s3.py
+│
+├── data/
+├── reports/
+├── database/
+│
+├── logs/
+├── plugins/
+│
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Airflow DAG
+
+The workflow is orchestrated using Apache Airflow:
+
+```text
+ingest_data
+      ↓
+upload_raw_to_s3
+      ↓
+validate_data
+      ├── upload_report_to_s3
+      └── load_to_db
+               ↓
+        sql_validation
+```
+
+---
+
+## AWS S3 Structure
+
+```text
+s3://your-bucket-name/
+
+raw/
+    github_repos_*.csv
+
+reports/
+    report_*.json
+```
+
+---
+
+## How to Run
+
+### 1. Clone repository
+
+```bash
+git clone <repository-url>
+cd data-quality-platform
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure AWS
+
+```bash
+aws configure
+```
+
+### 4. Start Airflow
+
+```bash
+docker compose up -d
+```
+
+### 5. Open Airflow UI
+
+```text
+http://localhost:8080
+```
+
+Default credentials:
+
+```text
+username: admin
+password: admin
+```
+
+---
+
+## Example Validation Report
+
+```json
+{
+  "total_rows": 100,
+  "duplicates": 0,
+  "missing_columns": [],
+  "language_missing_pct": 14.0,
+  "validation_status": "FAIL"
+}
+```
+
+---
+
+## Future Improvements
+
+* Slack Alert Integration
+* Great Expectations
+* CI/CD with GitHub Actions
+* Data Warehouse Integration
+* Real-time Monitoring Dashboard
+
+```
+```
