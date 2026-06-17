@@ -108,7 +108,12 @@ data-quality-platform/
 ├── data/
 ├── reports/
 ├── database/
-│
+│   images/
+|   ├── airflow.png
+|   ├── s3.png
+|   ├── report.png
+|   └── mysql.png
+|
 ├── logs/
 ├── plugins/
 │
